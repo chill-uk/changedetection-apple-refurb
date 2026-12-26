@@ -1,9 +1,5 @@
 # Monitor Apple refurbished Macs with ChangeDetection.io
 
-Track specific refurbished Mac configurations using [ChangeDetection.io](https://changedetection.io/), without a headless browser, custom scraper, additional Docker container or external API.
-
-Filter by model, memory, storage, screen size, chip, nano-texture display and price. ChangeDetection.io handles polling, history and notifications.
-
 ## Why this guide exists
 
 I wanted to monitor the Dutch Apple refurbished store for a particular MacBook configuration, rather than receive notifications every time an unrelated product appeared or disappeared.
@@ -14,13 +10,7 @@ https://www.apple.com/nl/shop/refurbished/mac/32-gb
 
 However, downloading the page with a normal HTTP client, such as wget or curl, still returned the full catalogue. The 32 GB filter was represented in the page metadata, but the visible product list was filtered by JavaScript in the browser.
 
-On 26 December 2026, an investigation of the Dutch storefront revealed that all the information needed for filtering was already present in the HTML, in a JavaScript variable named **window.REFURB_GRID_BOOTSTRAP**.
-
-The first solution was a standalone Python scraper. After investigating ChangeDetection.io's XPath support, it turned out that the same filtering could be performed directly inside an existing watch, using XPath's JSON parsing functions. No separate service was necessary.
-
-During testing, the unfiltered page contained 48 product tiles and the 32 GB URL contained 49, but both had exactly two 32 GB matches. The browser displayed those same two matches when the memory filter was selected.
-
-Those numbers are a historical snapshot, not an expectation for today's inventory.
+After investigating ChangeDetection.io's XPath support, it turned out that the same filtering could be performed directly inside an existing watch, using XPath's JSON parsing functions.
 
 ## How it works
 
@@ -67,7 +57,6 @@ ChangeDetection.io comparison and notifications
 
 - A ChangeDetection.io installation with support for XPath 3.1 JSON functions, particularly parse-json(), maps and array lookups.
 - Access to the Apple refurbished storefront from the ChangeDetection.io instance.
-- No browser runner or additional Python dependencies are required for the watch itself.
 
 The expressions were tested against downloaded Apple HTML using elementpath's XPath 3 implementation. The exact ChangeDetection.io release used for the initial working watch was not recorded. Older releases may not support all functions used here.
 
@@ -97,8 +86,6 @@ In the initial Dutch inventory snapshot, the output contained these two iMac con
 G1K14N/A | 24-inch iMac M4, Silver | EUR 2179.00
 G1K7AN/A | 24-inch iMac M4, Purple, nano-texture | EUR 2359.00
 ~~~
-
-The example above abbreviates Apple's actual Dutch product titles for readability. Your inventory will differ.
 
 ### Example 2: A specific MacBook Pro configuration
 
